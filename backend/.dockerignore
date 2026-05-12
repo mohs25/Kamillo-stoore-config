@@ -1,0 +1,7 @@
+node_modules
+.git
+.env
+database/erp.sqlite
+uploads
+backups
+*.md

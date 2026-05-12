@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f7f8fa;
+}
+
+.dark {
+  color-scheme: dark;
+  background: #0f172a;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f8fa;
+  color: #111827;
+}
+
+.dark body {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer components {
+  .surface {
+    @apply border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-teal-900;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-normal text-slate-500 dark:text-slate-400;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-teal-700 text-white hover:bg-teal-800;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .data-table {
+    @apply min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-800;
+  }
+
+  .data-table th {
+    @apply whitespace-nowrap bg-slate-50 px-3 py-3 text-xs font-semibold uppercase tracking-normal text-slate-500 dark:bg-slate-950 dark:text-slate-400;
+    text-align: start;
+  }
+
+  .data-table td {
+    @apply whitespace-nowrap px-3 py-3 text-slate-700 dark:text-slate-200;
+  }
+
+  .desktop-sidebar {
+    display: none;
+  }
+
+  .content-shell {
+    min-height: 100vh;
+  }
+
+  .mobile-drawer {
+    position: relative;
+    height: 100%;
+    width: 18rem;
+    margin-inline-end: auto;
+  }
+
+  .icon-start {
+    inset-inline-start: 0.75rem;
+  }
+
+  .toast-stack {
+    inset-inline-end: 1rem;
+  }
+
+  .input-with-icon {
+    padding-inline-start: 2.5rem;
+  }
+
+  .app-sidebar {
+    border-inline-end: 1px solid;
+    border-left-width: 0;
+    border-right-width: 0;
+  }
+
+  [dir="rtl"] .mobile-drawer {
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      display: flex;
+    }
+
+    .content-shell {
+      padding-inline-start: 18rem;
+    }
+  }
+}
